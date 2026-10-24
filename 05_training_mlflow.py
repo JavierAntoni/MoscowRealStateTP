@@ -17,7 +17,8 @@ Objetivo de este script
      Durbin-Watson, aciertos ±10%/±20%) y semáforo de calidad.
    - Ecuación algebraica completa + modelo Ridge compañero interpretable + VIF
      en reports/diagnostics/formula_ganadora.txt y metricas_comparativas.{md,csv}.
-   - 10 gráficas de diagnóstico en reports/diagnostics/ (01 a 09).
+   - 10 gráficas de diagnóstico en reports/diagnostics/ (01 a 09) y la matriz de correlación
+     de variables (10_matriz_correlacion_variables.png + .csv + pares_correlacionados_variables.csv).
 5. Ejecutar el estudio de ablación (Parte A del script 06/07):
    - reports/ablation_report.{json,md} y reports/figures/07_before_after.png.
 6. Registrar absolutamente todo en MLflow bajo el experimento "primer parcial":
@@ -1679,6 +1680,89 @@ def make_diagnostic_figures(
     return files
 
 
+# --------------------------------------------------------------------------- #
+# Matriz de correlación a nivel de VARIABLE (no de las columnas transformadas)  #
+# --------------------------------------------------------------------------- #
+def variable_correlation_matrix(P: Dict[str, Any], diag_dir: Path, thr: float = 0.30) -> List[Path]:
+    """Correlación de Pearson entre las VARIABLES del modelo, calculada solo con TRAIN.
+
+    * numéricas y splines: valor crudo de la variable (mediana si falta); un spline de 9-13
+      columnas PCA se resume en su variable original (to_center_km, total_area, ...);
+    * tiempo: t_years crudo;
+    * one-hot y Target Encoding: la columna transformada (el TE es la codificación final del
+      preprocesador, no la validación cruzada usada al ajustar).
+    Las variables se detectan a partir de los nombres de salida del preprocesador, así que
+    la matriz se adapta sola si cambian las features (p. ej. al quitar `rooms`).
+    Escribe en diag_dir: 10_matriz_correlacion_variables.png, matriz_correlacion_variables.csv
+    y pares_correlacionados_variables.csv (|r| >= thr).
+    """
+    X_tr = P["X"]["train"]
+    names = list(P["names"])
+    Xt_df = pd.DataFrame(np.asarray(P["Xt"]["train"], dtype=float), columns=names, index=X_tr.index)
+
+    def raw(c: str) -> pd.Series:
+        s = pd.to_numeric(X_tr[c], errors="coerce").astype(float)
+        return s.fillna(s.median())
+
+    cols: Dict[str, pd.Series] = {}
+    for n in names:
+        head, _, rest = n.partition("__")
+        if head == "numeric":
+            cols[rest] = raw(rest) if rest in X_tr.columns else Xt_df[n]
+        elif head == "spline":
+            base = rest.rsplit("__", 1)[0]
+            if base in X_tr.columns and base not in cols:
+                cols[base] = raw(base)
+        elif head == "time":
+            if "t_years" in X_tr.columns and "t_years" not in cols:
+                cols["t_years"] = raw("t_years")
+        elif head == "target_enc":
+            cols[f"{rest} (TE)"] = Xt_df[n]
+        elif head == "onehot":
+            cols[rest] = Xt_df[n]
+    D = pd.DataFrame(cols)
+    D = D.loc[:, D.std() > 0]
+    R = D.corr()
+
+    pairs = [
+        (R.index[i], R.columns[j], float(R.iat[i, j]))
+        for i in range(len(R))
+        for j in range(i)
+        if abs(R.iat[i, j]) >= thr
+    ]
+    pairs_df = pd.DataFrame(pairs, columns=["var_a", "var_b", "r"])
+    pairs_df = pairs_df.reindex(pairs_df["r"].abs().sort_values(ascending=False).index)
+
+    csv_path = diag_dir / "matriz_correlacion_variables.csv"
+    pairs_path = diag_dir / "pares_correlacionados_variables.csv"
+    png_path = diag_dir / "10_matriz_correlacion_variables.png"
+    atomic_write_text(csv_path, R.round(4).to_csv())
+    atomic_write_text(pairs_path, pairs_df.round(3).to_csv(index=False))
+
+    k = len(R)
+    fs = max(5.5, 9.0 - 0.07 * k)
+    fig, ax = plt.subplots(figsize=(max(8.0, 0.5 * k + 2.5), max(7.0, 0.45 * k + 2.0)))
+    im = ax.imshow(R.values, cmap="RdBu_r", vmin=-1, vmax=1)
+    ax.set_xticks(range(k))
+    ax.set_yticks(range(k))
+    ax.set_xticklabels(R.columns, rotation=90, fontsize=fs)
+    ax.set_yticklabels(R.index, fontsize=fs)
+    for i in range(k):
+        for j in range(k):
+            if i != j:
+                v = R.iat[i, j]
+                ax.text(j, i, f"{v:.2f}", ha="center", va="center", fontsize=max(4.5, fs - 1.5),
+                        color="white" if abs(v) > 0.6 else "#222")
+    cb = fig.colorbar(im, ax=ax, fraction=0.035, pad=0.02)
+    cb.set_label("Correlación de Pearson (train)")
+    ax.set_title(f"Matriz de correlación — variables del modelo (train, n={len(D)})", fontsize=12)
+    fig.tight_layout()
+    save_figure_atomic(fig, png_path)
+    plt.close(fig)
+    LOGGER.info("Matriz de correlación de variables (%d variables) guardada en %s", k, diag_dir)
+    return [png_path, csv_path, pairs_path]
+
+
 def run_diagnostics_06(
     *,
     winner: Any,
@@ -1844,6 +1928,12 @@ def run_diagnostics_06(
     fig_files = make_diagnostic_figures(P, M, tbl, vif_df, diag_dir, lc_reps=lc_reps)
     generated_files.extend(fig_files)
 
+    # 3b) Matriz de correlación a nivel de variable (train); se registra en MLflow con el resto
+    try:
+        generated_files.extend(variable_correlation_matrix(P, diag_dir))
+    except Exception as exc:  # noqa: BLE001  (auxiliar: no debe tumbar el entrenamiento)
+        LOGGER.warning("No se pudo generar la matriz de correlación de variables: %s", exc)
+
     # 4) Extraer métricas econométricas limpias para MLflow
     mlflow_extra_metrics: Dict[str, float] = {}
     key_map = {
@@ -1981,7 +2071,15 @@ def run_ablation_06(reports_dir: Path, figures_dir: Path) -> List[Path]:
         )
         pre = p3.build_preprocessor(feats)
         Xs = {k: v.drop(columns=drop) for k, v in splits.items()}
-        Xtr = pre.fit_transform(Xs["train"], ys["train"])
+        # Igual que 03_preprocessing.py (v4+): el TargetEncoder de district se ajusta con el
+        # objetivo ajustado por covariables; sin esto la fila "FINAL" no coincide con el modelo real.
+        y_fit = ys["train"]
+        if (getattr(cfg, "district_adjust", False) and feats.get("target_enc")
+                and hasattr(p3, "district_adjusted_target")):
+            y_fit, _ = p3.district_adjusted_target(
+                Xs["train"], ys["train"], feats, cfg.district_adjust_alpha, cfg.district_adjust_folds
+            )
+        Xtr = pre.fit_transform(Xs["train"], y_fit)
         Xva, Xte = pre.transform(Xs["valid"]), pre.transform(Xs["test"])
 
         yrub = {k: np.expm1(v.values) for k, v in ys.items()}

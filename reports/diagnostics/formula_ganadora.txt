@@ -7,140 +7,138 @@ donde x_i son las columnas YA TRANSFORMADAS por el preprocesador de la etapa 03
 (imputación + escalado + splines + one-hot + target encoding).
 
 ECUACIÓN LINEAL COMPLETA (una línea):
-log1p(monthly_rent_rub) = +10.744228 + 0.001867·[numeric__rooms] - 0.000032·[numeric__total_floors] - 0.000204·[numeric__deposit_months] + 0.036696·[numeric__lat] - 0.013029·[numeric__lon] + 0.005183·[numeric__building_age] + 0.000513·[numeric__floor_ratio] + 0.078361·[numeric__furnished] - 0.026570·[numeric__pets_allowed] - 0.055675·[spline__to_center_km__pca0] + 0.067334·[spline__to_center_km__pca1] + 0.073562·[spline__to_center_km__pca2] + 0.127022·[spline__to_center_km__pca3] + 0.096966·[spline__to_center_km__pca4] - 0.016009·[spline__to_center_km__pca5] - 0.052337·[spline__to_center_km__pca6] + 0.002365·[spline__to_center_km__pca7] - 0.006053·[spline__to_center_km__pca8] - 0.182560·[spline__total_area__pca0] - 0.014909·[spline__total_area__pca1] - 0.105636·[spline__total_area__pca2] + 0.002433·[spline__total_area__pca3] - 0.068328·[spline__total_area__pca4] + 0.013286·[spline__total_area__pca5] - 0.035054·[spline__total_area__pca6] - 0.003140·[spline__total_area__pca7] - 0.001508·[spline__total_area__pca8] - 0.066107·[spline__metro_distance_min__pca0] + 0.044827·[spline__metro_distance_min__pca1] + 0.067688·[spline__metro_distance_min__pca2] - 0.042217·[spline__metro_distance_min__pca3] + 0.040245·[spline__metro_distance_min__pca4] - 0.009542·[spline__metro_distance_min__pca5] - 0.023847·[spline__metro_distance_min__pca6] - 0.007722·[spline__metro_distance_min__pca7] + 0.014169·[spline__metro_distance_min__pca8] + 0.009172·[spline__metro_distance_min__pca9] - 0.002279·[spline__metro_distance_min__pca10] + 0.003630·[spline__metro_distance_min__pca11] + 0.001122·[spline__metro_distance_min__pca12] - 0.076725·[onehot__building_type_khrushchev] - 0.017009·[onehot__building_type_modern_panel] + 0.021849·[onehot__building_type_monolith] - 0.055408·[onehot__building_type_panel] + 0.027623·[onehot__building_type_stalin] + 0.094491·[onehot__renovation_designer] + 0.069709·[onehot__renovation_euro] - 0.031978·[onehot__renovation_no_renovation] + 0.258034·[target_enc__district] - 0.071850·[time__pca0] + 0.009881·[time__pca1] - 0.023446·[time__pca2] + 0.013893·[time__pca3] + 0.019175·[time__pca4] + 0.010570·[time__pca5] - 0.009434·[time__pca6] - 0.003555·[time__pca7]
+log1p(monthly_rent_rub) = +10.743855 - 0.000034·[numeric__total_floors] - 0.000202·[numeric__deposit_months] + 0.036741·[numeric__lat] - 0.012951·[numeric__lon] + 0.005236·[numeric__building_age] + 0.000514·[numeric__floor_ratio] + 0.078358·[numeric__furnished] - 0.026569·[numeric__pets_allowed] - 0.055630·[spline__to_center_km__pca0] + 0.067288·[spline__to_center_km__pca1] + 0.073518·[spline__to_center_km__pca2] + 0.126975·[spline__to_center_km__pca3] + 0.096925·[spline__to_center_km__pca4] - 0.015996·[spline__to_center_km__pca5] - 0.052295·[spline__to_center_km__pca6] + 0.002358·[spline__to_center_km__pca7] - 0.006099·[spline__to_center_km__pca8] - 0.183728·[spline__total_area__pca0] - 0.015249·[spline__total_area__pca1] - 0.106221·[spline__total_area__pca2] + 0.002098·[spline__total_area__pca3] - 0.068712·[spline__total_area__pca4] + 0.013430·[spline__total_area__pca5] - 0.035157·[spline__total_area__pca6] - 0.003140·[spline__total_area__pca7] - 0.001505·[spline__total_area__pca8] - 0.066102·[spline__metro_distance_min__pca0] + 0.044827·[spline__metro_distance_min__pca1] + 0.067683·[spline__metro_distance_min__pca2] - 0.042203·[spline__metro_distance_min__pca3] + 0.040250·[spline__metro_distance_min__pca4] - 0.009539·[spline__metro_distance_min__pca5] - 0.023849·[spline__metro_distance_min__pca6] - 0.007723·[spline__metro_distance_min__pca7] + 0.014169·[spline__metro_distance_min__pca8] + 0.009177·[spline__metro_distance_min__pca9] - 0.002281·[spline__metro_distance_min__pca10] + 0.003626·[spline__metro_distance_min__pca11] + 0.001123·[spline__metro_distance_min__pca12] - 0.076724·[onehot__building_type_khrushchev] - 0.016992·[onehot__building_type_modern_panel] + 0.021871·[onehot__building_type_monolith] - 0.055395·[onehot__building_type_panel] + 0.027622·[onehot__building_type_stalin] + 0.094478·[onehot__renovation_designer] + 0.069704·[onehot__renovation_euro] - 0.031974·[onehot__renovation_no_renovation] + 0.258067·[target_enc__district] - 0.071848·[time__pca0] + 0.009877·[time__pca1] - 0.023445·[time__pca2] + 0.013893·[time__pca3] + 0.019179·[time__pca4] + 0.010569·[time__pca5] - 0.009429·[time__pca6] - 0.003551·[time__pca7]
 
 ECUACIÓN LINEAL DESGLOSADA:
 log1p(monthly_rent_rub) =
-    +10.744228
-  + 0.001867·[numeric__rooms]
-  - 0.000032·[numeric__total_floors]
-  - 0.000204·[numeric__deposit_months]
-  + 0.036696·[numeric__lat]
-  - 0.013029·[numeric__lon]
-  + 0.005183·[numeric__building_age]
-  + 0.000513·[numeric__floor_ratio]
-  + 0.078361·[numeric__furnished]
-  - 0.026570·[numeric__pets_allowed]
-  - 0.055675·[spline__to_center_km__pca0]
-  + 0.067334·[spline__to_center_km__pca1]
-  + 0.073562·[spline__to_center_km__pca2]
-  + 0.127022·[spline__to_center_km__pca3]
-  + 0.096966·[spline__to_center_km__pca4]
-  - 0.016009·[spline__to_center_km__pca5]
-  - 0.052337·[spline__to_center_km__pca6]
-  + 0.002365·[spline__to_center_km__pca7]
-  - 0.006053·[spline__to_center_km__pca8]
-  - 0.182560·[spline__total_area__pca0]
-  - 0.014909·[spline__total_area__pca1]
-  - 0.105636·[spline__total_area__pca2]
-  + 0.002433·[spline__total_area__pca3]
-  - 0.068328·[spline__total_area__pca4]
-  + 0.013286·[spline__total_area__pca5]
-  - 0.035054·[spline__total_area__pca6]
+    +10.743855
+  - 0.000034·[numeric__total_floors]
+  - 0.000202·[numeric__deposit_months]
+  + 0.036741·[numeric__lat]
+  - 0.012951·[numeric__lon]
+  + 0.005236·[numeric__building_age]
+  + 0.000514·[numeric__floor_ratio]
+  + 0.078358·[numeric__furnished]
+  - 0.026569·[numeric__pets_allowed]
+  - 0.055630·[spline__to_center_km__pca0]
+  + 0.067288·[spline__to_center_km__pca1]
+  + 0.073518·[spline__to_center_km__pca2]
+  + 0.126975·[spline__to_center_km__pca3]
+  + 0.096925·[spline__to_center_km__pca4]
+  - 0.015996·[spline__to_center_km__pca5]
+  - 0.052295·[spline__to_center_km__pca6]
+  + 0.002358·[spline__to_center_km__pca7]
+  - 0.006099·[spline__to_center_km__pca8]
+  - 0.183728·[spline__total_area__pca0]
+  - 0.015249·[spline__total_area__pca1]
+  - 0.106221·[spline__total_area__pca2]
+  + 0.002098·[spline__total_area__pca3]
+  - 0.068712·[spline__total_area__pca4]
+  + 0.013430·[spline__total_area__pca5]
+  - 0.035157·[spline__total_area__pca6]
   - 0.003140·[spline__total_area__pca7]
-  - 0.001508·[spline__total_area__pca8]
-  - 0.066107·[spline__metro_distance_min__pca0]
+  - 0.001505·[spline__total_area__pca8]
+  - 0.066102·[spline__metro_distance_min__pca0]
   + 0.044827·[spline__metro_distance_min__pca1]
-  + 0.067688·[spline__metro_distance_min__pca2]
-  - 0.042217·[spline__metro_distance_min__pca3]
-  + 0.040245·[spline__metro_distance_min__pca4]
-  - 0.009542·[spline__metro_distance_min__pca5]
-  - 0.023847·[spline__metro_distance_min__pca6]
-  - 0.007722·[spline__metro_distance_min__pca7]
+  + 0.067683·[spline__metro_distance_min__pca2]
+  - 0.042203·[spline__metro_distance_min__pca3]
+  + 0.040250·[spline__metro_distance_min__pca4]
+  - 0.009539·[spline__metro_distance_min__pca5]
+  - 0.023849·[spline__metro_distance_min__pca6]
+  - 0.007723·[spline__metro_distance_min__pca7]
   + 0.014169·[spline__metro_distance_min__pca8]
-  + 0.009172·[spline__metro_distance_min__pca9]
-  - 0.002279·[spline__metro_distance_min__pca10]
-  + 0.003630·[spline__metro_distance_min__pca11]
-  + 0.001122·[spline__metro_distance_min__pca12]
-  - 0.076725·[onehot__building_type_khrushchev]
-  - 0.017009·[onehot__building_type_modern_panel]
-  + 0.021849·[onehot__building_type_monolith]
-  - 0.055408·[onehot__building_type_panel]
-  + 0.027623·[onehot__building_type_stalin]
-  + 0.094491·[onehot__renovation_designer]
-  + 0.069709·[onehot__renovation_euro]
-  - 0.031978·[onehot__renovation_no_renovation]
-  + 0.258034·[target_enc__district]
-  - 0.071850·[time__pca0]
-  + 0.009881·[time__pca1]
-  - 0.023446·[time__pca2]
+  + 0.009177·[spline__metro_distance_min__pca9]
+  - 0.002281·[spline__metro_distance_min__pca10]
+  + 0.003626·[spline__metro_distance_min__pca11]
+  + 0.001123·[spline__metro_distance_min__pca12]
+  - 0.076724·[onehot__building_type_khrushchev]
+  - 0.016992·[onehot__building_type_modern_panel]
+  + 0.021871·[onehot__building_type_monolith]
+  - 0.055395·[onehot__building_type_panel]
+  + 0.027622·[onehot__building_type_stalin]
+  + 0.094478·[onehot__renovation_designer]
+  + 0.069704·[onehot__renovation_euro]
+  - 0.031974·[onehot__renovation_no_renovation]
+  + 0.258067·[target_enc__district]
+  - 0.071848·[time__pca0]
+  + 0.009877·[time__pca1]
+  - 0.023445·[time__pca2]
   + 0.013893·[time__pca3]
-  + 0.019175·[time__pca4]
-  + 0.010570·[time__pca5]
-  - 0.009434·[time__pca6]
-  - 0.003555·[time__pca7]
+  + 0.019179·[time__pca4]
+  + 0.010569·[time__pca5]
+  - 0.009429·[time__pca6]
+  - 0.003551·[time__pca7]
 
-  b0 (intercepto) = +10.744228
+  b0 (intercepto) = +10.743855
 
-  --- bloque «numeric» (9 términos) ---
-     +0.001867 × numeric__rooms
-     -0.000032 × numeric__total_floors
-     -0.000204 × numeric__deposit_months
-     +0.036696 × numeric__lat
-     -0.013029 × numeric__lon
-     +0.005183 × numeric__building_age
-     +0.000513 × numeric__floor_ratio
-     +0.078361 × numeric__furnished
-     -0.026570 × numeric__pets_allowed
+  --- bloque «numeric» (8 términos) ---
+     -0.000034 × numeric__total_floors
+     -0.000202 × numeric__deposit_months
+     +0.036741 × numeric__lat
+     -0.012951 × numeric__lon
+     +0.005236 × numeric__building_age
+     +0.000514 × numeric__floor_ratio
+     +0.078358 × numeric__furnished
+     -0.026569 × numeric__pets_allowed
 
   --- bloque «spline» (31 términos) ---
-     -0.055675 × spline__to_center_km__pca0
-     +0.067334 × spline__to_center_km__pca1
-     +0.073562 × spline__to_center_km__pca2
-     +0.127022 × spline__to_center_km__pca3
-     +0.096966 × spline__to_center_km__pca4
-     -0.016009 × spline__to_center_km__pca5
-     -0.052337 × spline__to_center_km__pca6
-     +0.002365 × spline__to_center_km__pca7
-     -0.006053 × spline__to_center_km__pca8
-     -0.182560 × spline__total_area__pca0
-     -0.014909 × spline__total_area__pca1
-     -0.105636 × spline__total_area__pca2
-     +0.002433 × spline__total_area__pca3
-     -0.068328 × spline__total_area__pca4
-     +0.013286 × spline__total_area__pca5
-     -0.035054 × spline__total_area__pca6
+     -0.055630 × spline__to_center_km__pca0
+     +0.067288 × spline__to_center_km__pca1
+     +0.073518 × spline__to_center_km__pca2
+     +0.126975 × spline__to_center_km__pca3
+     +0.096925 × spline__to_center_km__pca4
+     -0.015996 × spline__to_center_km__pca5
+     -0.052295 × spline__to_center_km__pca6
+     +0.002358 × spline__to_center_km__pca7
+     -0.006099 × spline__to_center_km__pca8
+     -0.183728 × spline__total_area__pca0
+     -0.015249 × spline__total_area__pca1
+     -0.106221 × spline__total_area__pca2
+     +0.002098 × spline__total_area__pca3
+     -0.068712 × spline__total_area__pca4
+     +0.013430 × spline__total_area__pca5
+     -0.035157 × spline__total_area__pca6
      -0.003140 × spline__total_area__pca7
-     -0.001508 × spline__total_area__pca8
-     -0.066107 × spline__metro_distance_min__pca0
+     -0.001505 × spline__total_area__pca8
+     -0.066102 × spline__metro_distance_min__pca0
      +0.044827 × spline__metro_distance_min__pca1
-     +0.067688 × spline__metro_distance_min__pca2
-     -0.042217 × spline__metro_distance_min__pca3
-     +0.040245 × spline__metro_distance_min__pca4
-     -0.009542 × spline__metro_distance_min__pca5
-     -0.023847 × spline__metro_distance_min__pca6
-     -0.007722 × spline__metro_distance_min__pca7
+     +0.067683 × spline__metro_distance_min__pca2
+     -0.042203 × spline__metro_distance_min__pca3
+     +0.040250 × spline__metro_distance_min__pca4
+     -0.009539 × spline__metro_distance_min__pca5
+     -0.023849 × spline__metro_distance_min__pca6
+     -0.007723 × spline__metro_distance_min__pca7
      +0.014169 × spline__metro_distance_min__pca8
-     +0.009172 × spline__metro_distance_min__pca9
-     -0.002279 × spline__metro_distance_min__pca10
-     +0.003630 × spline__metro_distance_min__pca11
-     +0.001122 × spline__metro_distance_min__pca12
+     +0.009177 × spline__metro_distance_min__pca9
+     -0.002281 × spline__metro_distance_min__pca10
+     +0.003626 × spline__metro_distance_min__pca11
+     +0.001123 × spline__metro_distance_min__pca12
 
   --- bloque «onehot» (8 términos) ---
-     -0.076725 × onehot__building_type_khrushchev
-     -0.017009 × onehot__building_type_modern_panel
-     +0.021849 × onehot__building_type_monolith
-     -0.055408 × onehot__building_type_panel
-     +0.027623 × onehot__building_type_stalin
-     +0.094491 × onehot__renovation_designer
-     +0.069709 × onehot__renovation_euro
-     -0.031978 × onehot__renovation_no_renovation
+     -0.076724 × onehot__building_type_khrushchev
+     -0.016992 × onehot__building_type_modern_panel
+     +0.021871 × onehot__building_type_monolith
+     -0.055395 × onehot__building_type_panel
+     +0.027622 × onehot__building_type_stalin
+     +0.094478 × onehot__renovation_designer
+     +0.069704 × onehot__renovation_euro
+     -0.031974 × onehot__renovation_no_renovation
 
   --- bloque «target_enc» (1 términos) ---
-     +0.258034 × target_enc__district
+     +0.258067 × target_enc__district
 
   --- bloque «time» (8 términos) ---
-     -0.071850 × time__pca0
-     +0.009881 × time__pca1
-     -0.023446 × time__pca2
+     -0.071848 × time__pca0
+     +0.009877 × time__pca1
+     -0.023445 × time__pca2
      +0.013893 × time__pca3
-     +0.019175 × time__pca4
-     +0.010570 × time__pca5
-     -0.009434 × time__pca6
-     -0.003555 × time__pca7
+     +0.019179 × time__pca4
+     +0.010569 × time__pca5
+     -0.009429 × time__pca6
+     -0.003551 × time__pca7
 
 Retransformación a RUB (corrección de Duan):
-  renta_RUB = exp(ŷ_log) × S − 1,   con S = 1.003500
+  renta_RUB = exp(ŷ_log) × S − 1,   con S = 1.003501
 
 Lectura de efectos (solo bloques numeric/onehot; ver coeficientes.csv):
   efecto_pct_por_unidad = (exp(coef/escala) − 1) × 100  → % de cambio de la renta por unidad
@@ -158,18 +156,16 @@ Término                                    | Bloque     |          VIF |   R² 
 spline__to_center_km__pca3                 | spline     |         8.01 |   0.8752 | MODERADO (5-10)
 spline__to_center_km__pca4                 | spline     |         5.56 |   0.8201 | MODERADO (5-10)
 spline__metro_distance_min__pca6           | spline     |         5.48 |   0.8174 | MODERADO (5-10)
-numeric__rooms                             | numeric    |         5.24 |   0.8092 | MODERADO (5-10)
 spline__metro_distance_min__pca5           | spline     |         4.67 |   0.7857 | OK (<5)
 spline__to_center_km__pca6                 | spline     |         4.61 |   0.7830 | OK (<5)
-numeric__building_age                      | numeric    |         4.27 |   0.7657 | OK (<5)
+numeric__building_age                      | numeric    |         4.27 |   0.7656 | OK (<5)
 spline__to_center_km__pca2                 | spline     |         4.18 |   0.7610 | OK (<5)
-spline__total_area__pca0                   | spline     |         3.74 |   0.7325 | OK (<5)
 spline__to_center_km__pca1                 | spline     |         3.52 |   0.7158 | OK (<5)
 spline__metro_distance_min__pca10          | spline     |         3.25 |   0.6923 | OK (<5)
 target_enc__district                       | target_enc |         3.19 |   0.6869 | OK (<5)
 spline__to_center_km__pca0                 | spline     |         3.18 |   0.6856 | OK (<5)
-numeric__lon                               | numeric    |         3.16 |   0.6838 | OK (<5)
-onehot__building_type_monolith             | onehot     |         2.91 |   0.6568 | OK (<5)
+numeric__lon                               | numeric    |         3.16 |   0.6839 | OK (<5)
+onehot__building_type_monolith             | onehot     |         2.91 |   0.6567 | OK (<5)
 onehot__building_type_modern_panel         | onehot     |         2.71 |   0.6304 | OK (<5)
 spline__metro_distance_min__pca4           | spline     |         2.65 |   0.6222 | OK (<5)
 numeric__lat                               | numeric    |         2.56 |   0.6090 | OK (<5)
@@ -177,39 +173,40 @@ spline__metro_distance_min__pca0           | spline     |         2.42 |   0.587
 spline__metro_distance_min__pca1           | spline     |         2.23 |   0.5509 | OK (<5)
 spline__to_center_km__pca5                 | spline     |         1.90 |   0.4741 | OK (<5)
 spline__metro_distance_min__pca2           | spline     |         1.84 |   0.4571 | OK (<5)
-spline__metro_distance_min__pca3           | spline     |         1.82 |   0.4516 | OK (<5)
+spline__metro_distance_min__pca3           | spline     |         1.82 |   0.4514 | OK (<5)
 onehot__building_type_khrushchev           | onehot     |         1.81 |   0.4489 | OK (<5)
-onehot__building_type_panel                | onehot     |         1.77 |   0.4347 | OK (<5)
-spline__total_area__pca2                   | spline     |         1.69 |   0.4081 | OK (<5)
+onehot__building_type_panel                | onehot     |         1.77 |   0.4346 | OK (<5)
 onehot__building_type_stalin               | onehot     |         1.68 |   0.4043 | OK (<5)
 spline__metro_distance_min__pca7           | spline     |         1.67 |   0.3994 | OK (<5)
-spline__to_center_km__pca8                 | spline     |         1.48 |   0.3221 | OK (<5)
-spline__total_area__pca4                   | spline     |         1.30 |   0.2300 | OK (<5)
-spline__total_area__pca1                   | spline     |         1.24 |   0.1909 | OK (<5)
-spline__total_area__pca3                   | spline     |         1.23 |   0.1855 | OK (<5)
-onehot__renovation_euro                    | onehot     |         1.16 |   0.1344 | OK (<5)
+spline__to_center_km__pca8                 | spline     |         1.48 |   0.3222 | OK (<5)
+onehot__renovation_euro                    | onehot     |         1.16 |   0.1343 | OK (<5)
 spline__metro_distance_min__pca12          | spline     |         1.15 |   0.1331 | OK (<5)
 spline__metro_distance_min__pca8           | spline     |         1.14 |   0.1210 | OK (<5)
-onehot__renovation_designer                | onehot     |         1.10 |   0.0927 | OK (<5)
+onehot__renovation_designer                | onehot     |         1.10 |   0.0924 | OK (<5)
 onehot__renovation_no_renovation           | onehot     |         1.10 |   0.0905 | OK (<5)
-spline__total_area__pca5                   | spline     |         1.04 |   0.0418 | OK (<5)
-spline__total_area__pca6                   | spline     |         1.02 |   0.0243 | OK (<5)
-spline__to_center_km__pca7                 | spline     |         1.02 |   0.0177 | OK (<5)
+spline__to_center_km__pca7                 | spline     |         1.02 |   0.0175 | OK (<5)
 spline__metro_distance_min__pca9           | spline     |         1.01 |   0.0136 | OK (<5)
 numeric__total_floors                      | numeric    |         1.01 |   0.0088 | OK (<5)
 numeric__floor_ratio                       | numeric    |         1.01 |   0.0085 | OK (<5)
 spline__metro_distance_min__pca11          | spline     |         1.01 |   0.0071 | OK (<5)
+spline__total_area__pca2                   | spline     |         1.00 |   0.0038 | OK (<5)
 time__pca5                                 | time       |         1.00 |   0.0037 | OK (<5)
+spline__total_area__pca6                   | spline     |         1.00 |   0.0037 | OK (<5)
 time__pca0                                 | time       |         1.00 |   0.0034 | OK (<5)
-time__pca7                                 | time       |         1.00 |   0.0032 | OK (<5)
+time__pca7                                 | time       |         1.00 |   0.0031 | OK (<5)
 time__pca1                                 | time       |         1.00 |   0.0031 | OK (<5)
-time__pca6                                 | time       |         1.00 |   0.0028 | OK (<5)
+spline__total_area__pca4                   | spline     |         1.00 |   0.0028 | OK (<5)
 numeric__furnished                         | numeric    |         1.00 |   0.0028 | OK (<5)
+time__pca6                                 | time       |         1.00 |   0.0027 | OK (<5)
+spline__total_area__pca1                   | spline     |         1.00 |   0.0027 | OK (<5)
 time__pca4                                 | time       |         1.00 |   0.0027 | OK (<5)
 numeric__deposit_months                    | numeric    |         1.00 |   0.0026 | OK (<5)
+spline__total_area__pca5                   | spline     |         1.00 |   0.0025 | OK (<5)
 time__pca3                                 | time       |         1.00 |   0.0024 | OK (<5)
 time__pca2                                 | time       |         1.00 |   0.0024 | OK (<5)
+spline__total_area__pca3                   | spline     |         1.00 |   0.0024 | OK (<5)
 spline__total_area__pca8                   | spline     |         1.00 |   0.0024 | OK (<5)
+spline__total_area__pca0                   | spline     |         1.00 |   0.0023 | OK (<5)
 numeric__pets_allowed                      | numeric    |         1.00 |   0.0021 | OK (<5)
 spline__total_area__pca7                   | spline     |         1.00 |   0.0019 | OK (<5)
 
@@ -223,140 +220,138 @@ donde x_i son las columnas YA TRANSFORMADAS por el preprocesador de la etapa 03
 (imputación + escalado + splines + one-hot + target encoding).
 
 ECUACIÓN LINEAL COMPLETA (una línea):
-log1p(monthly_rent_rub) = +10.744228 + 0.001868·[numeric__rooms] - 0.000032·[numeric__total_floors] - 0.000204·[numeric__deposit_months] + 0.036696·[numeric__lat] - 0.013029·[numeric__lon] + 0.005183·[numeric__building_age] + 0.000513·[numeric__floor_ratio] + 0.078361·[numeric__furnished] - 0.026570·[numeric__pets_allowed] - 0.055675·[spline__to_center_km__pca0] + 0.067333·[spline__to_center_km__pca1] + 0.073561·[spline__to_center_km__pca2] + 0.127021·[spline__to_center_km__pca3] + 0.096965·[spline__to_center_km__pca4] - 0.016009·[spline__to_center_km__pca5] - 0.052336·[spline__to_center_km__pca6] + 0.002365·[spline__to_center_km__pca7] - 0.006053·[spline__to_center_km__pca8] - 0.182560·[spline__total_area__pca0] - 0.014909·[spline__total_area__pca1] - 0.105636·[spline__total_area__pca2] + 0.002433·[spline__total_area__pca3] - 0.068327·[spline__total_area__pca4] + 0.013286·[spline__total_area__pca5] - 0.035054·[spline__total_area__pca6] - 0.003140·[spline__total_area__pca7] - 0.001508·[spline__total_area__pca8] - 0.066107·[spline__metro_distance_min__pca0] + 0.044826·[spline__metro_distance_min__pca1] + 0.067688·[spline__metro_distance_min__pca2] - 0.042217·[spline__metro_distance_min__pca3] + 0.040246·[spline__metro_distance_min__pca4] - 0.009541·[spline__metro_distance_min__pca5] - 0.023848·[spline__metro_distance_min__pca6] - 0.007722·[spline__metro_distance_min__pca7] + 0.014170·[spline__metro_distance_min__pca8] + 0.009172·[spline__metro_distance_min__pca9] - 0.002279·[spline__metro_distance_min__pca10] + 0.003630·[spline__metro_distance_min__pca11] + 0.001122·[spline__metro_distance_min__pca12] - 0.076724·[onehot__building_type_khrushchev] - 0.017009·[onehot__building_type_modern_panel] + 0.021849·[onehot__building_type_monolith] - 0.055408·[onehot__building_type_panel] + 0.027623·[onehot__building_type_stalin] + 0.094491·[onehot__renovation_designer] + 0.069709·[onehot__renovation_euro] - 0.031978·[onehot__renovation_no_renovation] + 0.258034·[target_enc__district] - 0.071850·[time__pca0] + 0.009881·[time__pca1] - 0.023446·[time__pca2] + 0.013893·[time__pca3] + 0.019175·[time__pca4] + 0.010570·[time__pca5] - 0.009434·[time__pca6] - 0.003555·[time__pca7]
+log1p(monthly_rent_rub) = +10.743855 - 0.000034·[numeric__total_floors] - 0.000202·[numeric__deposit_months] + 0.036741·[numeric__lat] - 0.012951·[numeric__lon] + 0.005236·[numeric__building_age] + 0.000514·[numeric__floor_ratio] + 0.078358·[numeric__furnished] - 0.026569·[numeric__pets_allowed] - 0.055630·[spline__to_center_km__pca0] + 0.067288·[spline__to_center_km__pca1] + 0.073518·[spline__to_center_km__pca2] + 0.126974·[spline__to_center_km__pca3] + 0.096924·[spline__to_center_km__pca4] - 0.015996·[spline__to_center_km__pca5] - 0.052294·[spline__to_center_km__pca6] + 0.002358·[spline__to_center_km__pca7] - 0.006099·[spline__to_center_km__pca8] - 0.183727·[spline__total_area__pca0] - 0.015249·[spline__total_area__pca1] - 0.106221·[spline__total_area__pca2] + 0.002098·[spline__total_area__pca3] - 0.068712·[spline__total_area__pca4] + 0.013430·[spline__total_area__pca5] - 0.035157·[spline__total_area__pca6] - 0.003140·[spline__total_area__pca7] - 0.001505·[spline__total_area__pca8] - 0.066102·[spline__metro_distance_min__pca0] + 0.044827·[spline__metro_distance_min__pca1] + 0.067683·[spline__metro_distance_min__pca2] - 0.042202·[spline__metro_distance_min__pca3] + 0.040251·[spline__metro_distance_min__pca4] - 0.009538·[spline__metro_distance_min__pca5] - 0.023850·[spline__metro_distance_min__pca6] - 0.007722·[spline__metro_distance_min__pca7] + 0.014169·[spline__metro_distance_min__pca8] + 0.009177·[spline__metro_distance_min__pca9] - 0.002282·[spline__metro_distance_min__pca10] + 0.003626·[spline__metro_distance_min__pca11] + 0.001122·[spline__metro_distance_min__pca12] - 0.076724·[onehot__building_type_khrushchev] - 0.016992·[onehot__building_type_modern_panel] + 0.021871·[onehot__building_type_monolith] - 0.055395·[onehot__building_type_panel] + 0.027622·[onehot__building_type_stalin] + 0.094478·[onehot__renovation_designer] + 0.069704·[onehot__renovation_euro] - 0.031974·[onehot__renovation_no_renovation] + 0.258066·[target_enc__district] - 0.071848·[time__pca0] + 0.009877·[time__pca1] - 0.023445·[time__pca2] + 0.013893·[time__pca3] + 0.019179·[time__pca4] + 0.010569·[time__pca5] - 0.009429·[time__pca6] - 0.003551·[time__pca7]
 
 ECUACIÓN LINEAL DESGLOSADA:
 log1p(monthly_rent_rub) =
-    +10.744228
-  + 0.001868·[numeric__rooms]
-  - 0.000032·[numeric__total_floors]
-  - 0.000204·[numeric__deposit_months]
-  + 0.036696·[numeric__lat]
-  - 0.013029·[numeric__lon]
-  + 0.005183·[numeric__building_age]
-  + 0.000513·[numeric__floor_ratio]
-  + 0.078361·[numeric__furnished]
-  - 0.026570·[numeric__pets_allowed]
-  - 0.055675·[spline__to_center_km__pca0]
-  + 0.067333·[spline__to_center_km__pca1]
-  + 0.073561·[spline__to_center_km__pca2]
-  + 0.127021·[spline__to_center_km__pca3]
-  + 0.096965·[spline__to_center_km__pca4]
-  - 0.016009·[spline__to_center_km__pca5]
-  - 0.052336·[spline__to_center_km__pca6]
-  + 0.002365·[spline__to_center_km__pca7]
-  - 0.006053·[spline__to_center_km__pca8]
-  - 0.182560·[spline__total_area__pca0]
-  - 0.014909·[spline__total_area__pca1]
-  - 0.105636·[spline__total_area__pca2]
-  + 0.002433·[spline__total_area__pca3]
-  - 0.068327·[spline__total_area__pca4]
-  + 0.013286·[spline__total_area__pca5]
-  - 0.035054·[spline__total_area__pca6]
+    +10.743855
+  - 0.000034·[numeric__total_floors]
+  - 0.000202·[numeric__deposit_months]
+  + 0.036741·[numeric__lat]
+  - 0.012951·[numeric__lon]
+  + 0.005236·[numeric__building_age]
+  + 0.000514·[numeric__floor_ratio]
+  + 0.078358·[numeric__furnished]
+  - 0.026569·[numeric__pets_allowed]
+  - 0.055630·[spline__to_center_km__pca0]
+  + 0.067288·[spline__to_center_km__pca1]
+  + 0.073518·[spline__to_center_km__pca2]
+  + 0.126974·[spline__to_center_km__pca3]
+  + 0.096924·[spline__to_center_km__pca4]
+  - 0.015996·[spline__to_center_km__pca5]
+  - 0.052294·[spline__to_center_km__pca6]
+  + 0.002358·[spline__to_center_km__pca7]
+  - 0.006099·[spline__to_center_km__pca8]
+  - 0.183727·[spline__total_area__pca0]
+  - 0.015249·[spline__total_area__pca1]
+  - 0.106221·[spline__total_area__pca2]
+  + 0.002098·[spline__total_area__pca3]
+  - 0.068712·[spline__total_area__pca4]
+  + 0.013430·[spline__total_area__pca5]
+  - 0.035157·[spline__total_area__pca6]
   - 0.003140·[spline__total_area__pca7]
-  - 0.001508·[spline__total_area__pca8]
-  - 0.066107·[spline__metro_distance_min__pca0]
-  + 0.044826·[spline__metro_distance_min__pca1]
-  + 0.067688·[spline__metro_distance_min__pca2]
-  - 0.042217·[spline__metro_distance_min__pca3]
-  + 0.040246·[spline__metro_distance_min__pca4]
-  - 0.009541·[spline__metro_distance_min__pca5]
-  - 0.023848·[spline__metro_distance_min__pca6]
+  - 0.001505·[spline__total_area__pca8]
+  - 0.066102·[spline__metro_distance_min__pca0]
+  + 0.044827·[spline__metro_distance_min__pca1]
+  + 0.067683·[spline__metro_distance_min__pca2]
+  - 0.042202·[spline__metro_distance_min__pca3]
+  + 0.040251·[spline__metro_distance_min__pca4]
+  - 0.009538·[spline__metro_distance_min__pca5]
+  - 0.023850·[spline__metro_distance_min__pca6]
   - 0.007722·[spline__metro_distance_min__pca7]
-  + 0.014170·[spline__metro_distance_min__pca8]
-  + 0.009172·[spline__metro_distance_min__pca9]
-  - 0.002279·[spline__metro_distance_min__pca10]
-  + 0.003630·[spline__metro_distance_min__pca11]
+  + 0.014169·[spline__metro_distance_min__pca8]
+  + 0.009177·[spline__metro_distance_min__pca9]
+  - 0.002282·[spline__metro_distance_min__pca10]
+  + 0.003626·[spline__metro_distance_min__pca11]
   + 0.001122·[spline__metro_distance_min__pca12]
   - 0.076724·[onehot__building_type_khrushchev]
-  - 0.017009·[onehot__building_type_modern_panel]
-  + 0.021849·[onehot__building_type_monolith]
-  - 0.055408·[onehot__building_type_panel]
-  + 0.027623·[onehot__building_type_stalin]
-  + 0.094491·[onehot__renovation_designer]
-  + 0.069709·[onehot__renovation_euro]
-  - 0.031978·[onehot__renovation_no_renovation]
-  + 0.258034·[target_enc__district]
-  - 0.071850·[time__pca0]
-  + 0.009881·[time__pca1]
-  - 0.023446·[time__pca2]
+  - 0.016992·[onehot__building_type_modern_panel]
+  + 0.021871·[onehot__building_type_monolith]
+  - 0.055395·[onehot__building_type_panel]
+  + 0.027622·[onehot__building_type_stalin]
+  + 0.094478·[onehot__renovation_designer]
+  + 0.069704·[onehot__renovation_euro]
+  - 0.031974·[onehot__renovation_no_renovation]
+  + 0.258066·[target_enc__district]
+  - 0.071848·[time__pca0]
+  + 0.009877·[time__pca1]
+  - 0.023445·[time__pca2]
   + 0.013893·[time__pca3]
-  + 0.019175·[time__pca4]
-  + 0.010570·[time__pca5]
-  - 0.009434·[time__pca6]
-  - 0.003555·[time__pca7]
+  + 0.019179·[time__pca4]
+  + 0.010569·[time__pca5]
+  - 0.009429·[time__pca6]
+  - 0.003551·[time__pca7]
 
-  b0 (intercepto) = +10.744228
+  b0 (intercepto) = +10.743855
 
-  --- bloque «numeric» (9 términos) ---
-     +0.001868 × numeric__rooms
-     -0.000032 × numeric__total_floors
-     -0.000204 × numeric__deposit_months
-     +0.036696 × numeric__lat
-     -0.013029 × numeric__lon
-     +0.005183 × numeric__building_age
-     +0.000513 × numeric__floor_ratio
-     +0.078361 × numeric__furnished
-     -0.026570 × numeric__pets_allowed
+  --- bloque «numeric» (8 términos) ---
+     -0.000034 × numeric__total_floors
+     -0.000202 × numeric__deposit_months
+     +0.036741 × numeric__lat
+     -0.012951 × numeric__lon
+     +0.005236 × numeric__building_age
+     +0.000514 × numeric__floor_ratio
+     +0.078358 × numeric__furnished
+     -0.026569 × numeric__pets_allowed
 
   --- bloque «spline» (31 términos) ---
-     -0.055675 × spline__to_center_km__pca0
-     +0.067333 × spline__to_center_km__pca1
-     +0.073561 × spline__to_center_km__pca2
-     +0.127021 × spline__to_center_km__pca3
-     +0.096965 × spline__to_center_km__pca4
-     -0.016009 × spline__to_center_km__pca5
-     -0.052336 × spline__to_center_km__pca6
-     +0.002365 × spline__to_center_km__pca7
-     -0.006053 × spline__to_center_km__pca8
-     -0.182560 × spline__total_area__pca0
-     -0.014909 × spline__total_area__pca1
-     -0.105636 × spline__total_area__pca2
-     +0.002433 × spline__total_area__pca3
-     -0.068327 × spline__total_area__pca4
-     +0.013286 × spline__total_area__pca5
-     -0.035054 × spline__total_area__pca6
+     -0.055630 × spline__to_center_km__pca0
+     +0.067288 × spline__to_center_km__pca1
+     +0.073518 × spline__to_center_km__pca2
+     +0.126974 × spline__to_center_km__pca3
+     +0.096924 × spline__to_center_km__pca4
+     -0.015996 × spline__to_center_km__pca5
+     -0.052294 × spline__to_center_km__pca6
+     +0.002358 × spline__to_center_km__pca7
+     -0.006099 × spline__to_center_km__pca8
+     -0.183727 × spline__total_area__pca0
+     -0.015249 × spline__total_area__pca1
+     -0.106221 × spline__total_area__pca2
+     +0.002098 × spline__total_area__pca3
+     -0.068712 × spline__total_area__pca4
+     +0.013430 × spline__total_area__pca5
+     -0.035157 × spline__total_area__pca6
      -0.003140 × spline__total_area__pca7
-     -0.001508 × spline__total_area__pca8
-     -0.066107 × spline__metro_distance_min__pca0
-     +0.044826 × spline__metro_distance_min__pca1
-     +0.067688 × spline__metro_distance_min__pca2
-     -0.042217 × spline__metro_distance_min__pca3
-     +0.040246 × spline__metro_distance_min__pca4
-     -0.009541 × spline__metro_distance_min__pca5
-     -0.023848 × spline__metro_distance_min__pca6
+     -0.001505 × spline__total_area__pca8
+     -0.066102 × spline__metro_distance_min__pca0
+     +0.044827 × spline__metro_distance_min__pca1
+     +0.067683 × spline__metro_distance_min__pca2
+     -0.042202 × spline__metro_distance_min__pca3
+     +0.040251 × spline__metro_distance_min__pca4
+     -0.009538 × spline__metro_distance_min__pca5
+     -0.023850 × spline__metro_distance_min__pca6
      -0.007722 × spline__metro_distance_min__pca7
-     +0.014170 × spline__metro_distance_min__pca8
-     +0.009172 × spline__metro_distance_min__pca9
-     -0.002279 × spline__metro_distance_min__pca10
-     +0.003630 × spline__metro_distance_min__pca11
+     +0.014169 × spline__metro_distance_min__pca8
+     +0.009177 × spline__metro_distance_min__pca9
+     -0.002282 × spline__metro_distance_min__pca10
+     +0.003626 × spline__metro_distance_min__pca11
      +0.001122 × spline__metro_distance_min__pca12
 
   --- bloque «onehot» (8 términos) ---
      -0.076724 × onehot__building_type_khrushchev
-     -0.017009 × onehot__building_type_modern_panel
-     +0.021849 × onehot__building_type_monolith
-     -0.055408 × onehot__building_type_panel
-     +0.027623 × onehot__building_type_stalin
-     +0.094491 × onehot__renovation_designer
-     +0.069709 × onehot__renovation_euro
-     -0.031978 × onehot__renovation_no_renovation
+     -0.016992 × onehot__building_type_modern_panel
+     +0.021871 × onehot__building_type_monolith
+     -0.055395 × onehot__building_type_panel
+     +0.027622 × onehot__building_type_stalin
+     +0.094478 × onehot__renovation_designer
+     +0.069704 × onehot__renovation_euro
+     -0.031974 × onehot__renovation_no_renovation
 
   --- bloque «target_enc» (1 términos) ---
-     +0.258034 × target_enc__district
+     +0.258066 × target_enc__district
 
   --- bloque «time» (8 términos) ---
-     -0.071850 × time__pca0
-     +0.009881 × time__pca1
-     -0.023446 × time__pca2
+     -0.071848 × time__pca0
+     +0.009877 × time__pca1
+     -0.023445 × time__pca2
      +0.013893 × time__pca3
-     +0.019175 × time__pca4
-     +0.010570 × time__pca5
-     -0.009434 × time__pca6
-     -0.003555 × time__pca7
+     +0.019179 × time__pca4
+     +0.010569 × time__pca5
+     -0.009429 × time__pca6
+     -0.003551 × time__pca7
 
 Retransformación a RUB (corrección de Duan):
-  renta_RUB = exp(ŷ_log) × S − 1,   con S = 1.003500
+  renta_RUB = exp(ŷ_log) × S − 1,   con S = 1.003501
 
 Lectura de efectos (solo bloques numeric/onehot; ver coeficientes.csv):
   efecto_pct_por_unidad = (exp(coef/escala) − 1) × 100  → % de cambio de la renta por unidad

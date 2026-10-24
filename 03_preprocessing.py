@@ -46,6 +46,10 @@ Cambios v4 (cola izquierda del QQ-plot; ver diagnóstico en el reporte JSON, "di
   prediciendo log1p(renta), y el preprocesador resultante es un ColumnTransformer estándar de sklearn
   (mismos 57 nombres de columnas, sin clases propias). --no-district-adjust reproduce la v3.
 
+Cambios v6: se quita `rooms` del diseño v3 (r = 0.88 con total_area: redundante; R2, RMSE y gráficas
+  de valid/test no cambian y baja la colinealidad). Pasa a 56 columnas. El diseño legacy (--legacy-features)
+  no se toca.
+
 Cambios v5 (deriva temporal en el modelo final):
   valid y test caen enteros DESPUÉS del último día de train; con extrapolation="constant" el spline
   temporal congela el nivel de mercado del corte y aparece un sesgo positivo que crece ~0.0016
@@ -280,9 +284,10 @@ def build_feature_lists(include_metro_distance: bool = True, time_mode: str | No
                 "time_spline": [TIME_COL] if time_mode == "spline" else [], "legacy": True}
 
     # Diseño v3. Variables descartadas por redundancia (misma información, medido en valid):
+    #   rooms (r = 0.88 con total_area; quitarla no cambia R2/RMSE de valid ni test),
     #   floor (= floor_ratio * total_floors), area_per_room (= total_area / rooms),
     #   log_metro y log_metro_minus_log_center (transformaciones de la variable ya en spline).
-    numeric = ["rooms", "total_floors", "deposit_months", "lat", "lon",
+    numeric = ["total_floors", "deposit_months", "lat", "lon",
                "building_age", "floor_ratio"] + BOOL_AS_INT
     spline = ["to_center_km"]
     if area_spline:
@@ -572,6 +577,7 @@ def main() -> None:
             "redundantes": ["okrug (V=0.997 con district)", "building_year (se deriva building_age)"]
                            + ([] if cfg.legacy_features else [
                                "floor (= floor_ratio*total_floors; VIF 8.7 -> 1.0, mismo RMSE valid)",
+                               "rooms (r=0.88 con total_area; sin cambio en R2/RMSE de valid/test al quitarla)",
                                "area_per_room (= total_area/rooms; sin aporte sobre total_area en spline)",
                                "log_metro y log_metro_minus_log_center (transformaciones de metro_distance_min)",
                                "total_area y log_metro como términos lineales (la base spline ya los contiene)"]),

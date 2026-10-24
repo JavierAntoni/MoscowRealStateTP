@@ -1,0 +1,13 @@
+var_a,var_b,r
+metro_distance_min,to_center_km,0.903
+to_center_km,lon,-0.711
+to_center_km,lat,-0.7
+metro_distance_min,lon,-0.648
+metro_distance_min,lat,-0.622
+building_type_monolith,building_age,-0.516
+district (TE),to_center_km,-0.489
+building_type_modern_panel,building_age,-0.47
+lon,lat,0.456
+building_type_khrushchev,building_age,0.427
+district (TE),metro_distance_min,-0.423
+building_type_stalin,building_age,0.421
